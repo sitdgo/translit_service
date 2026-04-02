@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сервис транслитерации</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; }
+        .input-group { margin-bottom: 20px; }
+        input { padding: 10px; width: 300px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; margin-right: 15px;}
+    </style>
+</head>
+<body>
+<h2>Динамическая транслитерация</h2>
+<div class="input-group">
+    <input type="text" id="rusInput" placeholder="Введите текст (например, вода)">
+    <input type="text" id="engOutput" placeholder="Результат (voda)" readonly>
+</div>
+
+<script>
+    const inputField = document.getElementById('rusInput');
+    const outputField = document.getElementById('engOutput');
+
+    inputField.addEventListener('input', async function() {
+        const text = this.value;
+
+        if (text.trim() === "") {
+            outputField.value = "";
+            return;
+        }
+
+        // Отправляем POST запрос (как requests в Python, только на JS)
+        const response = await fetch('/api', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: text })
+        });
+
+        const result = await response.json();
+        if (result.status === 'success') {
+            outputField.value = result.data;
+        }
+    });
+</script>
+</body>
+</html>
