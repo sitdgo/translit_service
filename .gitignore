@@ -1,4 +1,6 @@
+.venv/
 venv/
+.idea/
 __pycache__/
 *.pyc
-leveldb_data/
+local_history_data/
